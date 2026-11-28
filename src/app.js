@@ -24,6 +24,12 @@ app.use('/v1/sites', require('./routes/sites.routes'));
 app.use('/v1/site-visits', require('./routes/siteVisits.routes'));
 app.use('/v1/reviews', require('./routes/reviews.routes'));
 app.use('/v1/sync', require('./routes/sync.routes'));
+app.use('/v1/client-logs', require('./routes/clientLogs.routes'));
+
+// Unknown API paths answer in JSON like every other error, so the PWA can read them
+app.use('/v1', (req, res) => {
+  res.status(404).json({ error: 'Endpoint not found.', code: 'NOT_FOUND', details: null });
+});
 
 // Global Error Handler
 app.use((err, req, res, next) => {
